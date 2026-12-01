@@ -3,7 +3,7 @@ Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli, ae
 Tags: minimum quantity, maximum quantity, dropdown, quantity, decimal quantity
 Requires at least: 6.1
 Tested up to: 7.1
-Stable tag: 5.4.8
+Stable tag: 5.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -344,6 +344,16 @@ ___
 Once activated, access the plugin's settings by navigating to the “WPFactory” menu and look for the relevant tab.
 
 == Changelog ==
+
+= 5.5.0 - 30/11/2026 =
+* Fix - Price by Quantity - Fixed a fatal `ValueError` on PHP 8 (`range(): Argument #3 ($step) must not exceed the specified range`) when a product's quantity step exceeded the span between its minimum and maximum quantity (e.g. min 100, step 100, stock 150).
+* Fix - Quantity Dropdown - Applied the same `range()` safeguard to the dropdown quantity input rendering.
+
+= 5.4.9 - 30/11/2026 =
+* Fix - Migration - Reworked the legacy `_alg_*` to `_wpfmmsq_*` data migration to run as a batched background process, so large catalogues (e.g. 28,000 products) no longer time out and lose step/min/category values.
+* Fix - Migration - Migration now retries automatically until complete, instead of only running once when the plugin version changes.
+* Fix - Migration - Added more legacy keys to the migration (variable quantities, per-product price unit, and price-by-quantity unit label templates).
+* Dev - Migration - Added a "Product Quantity Migration" page under WordPress > Tools, a "Migration" plugin action link, and an email notification when the migration finishes.
 
 = 5.4.8 - 18/11/2026 =
 * Dev - Added regression rules (AGENTS.md) for the cart quantity display, so the issue is checked before every future release.
